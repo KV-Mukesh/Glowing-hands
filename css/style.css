@@ -1,0 +1,317 @@
+/* ─── Glowing Hands — Neon Cyberpunk Theme ─── */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    cursor: none;
+    user-select: none;
+}
+
+/* ─── Video Background ─── */
+
+#video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;
+    transform: scaleX(-1); /* mirror so it feels natural */
+}
+
+/* Dark vignette over camera to keep focus on the effects */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.5) 80%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+}
+
+/* ─── Canvases ─── */
+
+#mainCanvas,
+#paintCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+#paintCanvas {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#mainCanvas {
+    z-index: 3;
+}
+
+/* ─── UI Overlay ─── */
+
+.ui-overlay {
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Title */
+.title {
+    top: 24px;
+    left: 32px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: rgba(0, 240, 255, 0.5);
+    text-shadow:
+        0 0 8px rgba(0, 240, 255, 0.3),
+        0 0 20px rgba(0, 240, 255, 0.1);
+    text-transform: uppercase;
+}
+
+.title .sub {
+    display: block;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: rgba(0, 240, 255, 0.2);
+    margin-top: 4px;
+}
+
+/* FPS */
+.fps {
+    bottom: 24px;
+    left: 32px;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 2px;
+}
+
+/* Gesture label */
+.gesture-label {
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow:
+        0 0 15px rgba(0, 240, 255, 0.6),
+        0 0 40px rgba(0, 240, 255, 0.25);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    white-space: nowrap;
+}
+
+/* Controls */
+.controls {
+    position: fixed;
+    bottom: 24px;
+    right: 32px;
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.ctrl-btn {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    color: rgba(0, 240, 255, 0.45);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.ctrl-btn:hover {
+    background: rgba(0, 240, 255, 0.08);
+    border-color: rgba(0, 240, 255, 0.4);
+    color: rgba(0, 240, 255, 0.8);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+}
+
+.ctrl-btn.active {
+    background: rgba(0, 240, 255, 0.1);
+    border-color: rgba(0, 240, 255, 0.5);
+    color: rgba(0, 240, 255, 0.9);
+    box-shadow:
+        0 0 8px rgba(0, 240, 255, 0.2),
+        inset 0 0 8px rgba(0, 240, 255, 0.05);
+}
+
+/* Loading screen */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: rgba(0, 240, 255, 0.6);
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.loading-sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(0, 240, 255, 0.25);
+    margin-top: 12px;
+}
+
+.loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(0, 240, 255, 0.08);
+    border-top-color: rgba(0, 240, 255, 0.5);
+    border-radius: 50%;
+    margin-bottom: 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ─── Combat Log (Jutsu Status) ─── */
+
+.combat-log {
+    position: fixed;
+    top: 30px;
+    right: 32px;
+    z-index: 10;
+    background: rgba(5, 0, 15, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 5px solid rgba(138, 43, 226, 0.6);
+    padding: 12px 20px;
+    border-radius: 6px 0 0 6px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+.combat-title {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.combat-msg {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(224, 36, 255, 0.8);
+    text-shadow: 0 0 8px rgba(224, 36, 255, 0.4);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.combat-log.state-idle {
+    border-right-color: rgba(255, 255, 255, 0.1);
+}
+.combat-log.state-idle .combat-msg {
+    color: rgba(255, 255, 255, 0.3);
+    text-shadow: none;
+}
+
+.combat-log.state-chidori {
+    border-right-color: rgba(184, 36, 255, 0.8);
+    box-shadow: 0 0 20px rgba(184, 36, 255, 0.3);
+}
+.combat-log.state-chidori .combat-msg {
+    color: rgba(200, 140, 255, 0.95);
+    text-shadow: 0 0 10px rgba(184, 36, 255, 0.6);
+}
+
+.combat-log.state-rasengan {
+    border-right-color: rgba(255, 136, 0, 0.8);
+    box-shadow: 0 0 20px rgba(255, 136, 0, 0.3);
+}
+.combat-log.state-rasengan .combat-msg {
+    color: rgba(255, 200, 100, 0.95);
+    text-shadow: 0 0 10px rgba(255, 136, 0, 0.6);
+}
+
+.combat-log.state-clash {
+    border-right-color: rgba(255, 17, 0, 0.9);
+    box-shadow: 0 0 25px rgba(255, 17, 0, 0.4);
+    animation: shake 0.5s infinite;
+}
+.combat-log.state-clash .combat-msg {
+    color: rgba(255, 100, 80, 1);
+    text-shadow: 0 0 12px rgba(255, 17, 0, 0.7);
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    25% { transform: translate(-1px, 0px); }
+    50% { transform: translate(1px, -1px); }
+    75% { transform: translate(-1px, 1px); }
+    100% { transform: translate(1px, -1px); }
+}
+
+/* Subtle scanline overlay */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 0, 0, 0.015) 3px,
+        rgba(0, 0, 0, 0.015) 6px
+    );
+}

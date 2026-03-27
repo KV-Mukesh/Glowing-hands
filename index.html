@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOWING HANDS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Camera feed as background (visible, mirrored) -->
+    <video id="video" playsinline></video>
+
+    <!-- Dark vignette over camera -->
+    <div class="vignette"></div>
+
+    <!-- Light painting layer -->
+    <canvas id="paintCanvas"></canvas>
+
+    <!-- Main rendering canvas (transparent — overlays on camera) -->
+    <canvas id="mainCanvas"></canvas>
+
+    <!-- Subtle scanline overlay -->
+    <div class="scanlines"></div>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay title">
+        GLOWING HANDS
+        <span class="sub">Hand Tracking + Neon FX</span>
+    </div>
+
+    <div class="ui-overlay fps" id="fps">-- FPS</div>
+
+    <!-- Combat Log (jutsu status) -->
+    <div class="combat-log state-idle" id="combatLog">
+        <div class="combat-title">JUTSU SYSTEM</div>
+        <div class="combat-msg" id="combatMsg">// STANDBY</div>
+    </div>
+
+    <div class="ui-overlay gesture-label" id="gestureLabel"></div>
+
+    <div class="controls">
+        <button class="ctrl-btn" id="soundBtn">🔇 Sound</button>
+        <button class="ctrl-btn" id="paintBtn">🎨 Paint</button>
+    </div>
+
+    <!-- Loading screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing</div>
+        <div class="loading-sub">Requesting camera access...</div>
+    </div>
+
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- App entry -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
